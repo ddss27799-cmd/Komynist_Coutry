@@ -46,6 +46,36 @@
       </div>
     </section>
 
+    <section id="cabinet" hidden class="fade-up mx-auto max-w-6xl px-6 pt-12">
+      <div class="card p-7">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p id="cabinet-meta" class="text-xs font-semibold uppercase tracking-[0.25em] text-white/60"></p>
+            <h2 id="cabinet-greeting" class="mt-1 text-3xl font-black uppercase tracking-tight"></h2>
+          </div>
+          <a href="class.html#tasks" class="btn btn-ghost !py-2 !text-xs">Все задания</a>
+        </div>
+        <div class="mt-6 grid gap-4 md:grid-cols-3">
+          <div class="rounded-2xl bg-black/20 p-5">
+            <div class="text-xs font-semibold uppercase tracking-widest text-white/60">Невыполнено</div>
+            <div id="cab-pending" class="mt-1 text-4xl font-black">0</div>
+          </div>
+          <div class="rounded-2xl bg-black/20 p-5">
+            <div class="text-xs font-semibold uppercase tracking-widest text-white/60">Выполнено</div>
+            <div id="cab-done" class="mt-1 text-4xl font-black">0</div>
+          </div>
+          <div class="rounded-2xl bg-black/20 p-5">
+            <div class="text-xs font-semibold uppercase tracking-widest text-white/60">Мои награды</div>
+            <div id="cab-awards" class="mt-1 text-4xl font-black">0</div>
+          </div>
+        </div>
+        <div class="mt-6">
+          <div class="text-xs font-semibold uppercase tracking-widest text-white/60">Ближайшие задания</div>
+          <ul id="cab-list" class="mt-2 divide-y divide-white/10"></ul>
+        </div>
+      </div>
+    </section>
+
     <section class="mx-auto max-w-6xl px-6 py-14">
       <div class="flex flex-wrap items-end justify-between gap-4">
         <div>

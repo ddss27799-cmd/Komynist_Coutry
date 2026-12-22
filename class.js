@@ -180,17 +180,41 @@ async function renderTasks() {
     </form>` : '';
 
   $('panel').innerHTML = `${form}<div id="task-list" class="grid gap-4">${skeleton(2)}</div>`;
-  const { data, error } = await supabase.from('tasks')
-    .select('id,title,description,due_date,created_at,author_id,author:profiles(full_name,nickname)')
-    .eq('class_name', current)
-    .order('created_at', { ascending: false });
-  if (error) { toast('Задания: ' + error.message, 'error'); return; }
-  $('task-list').innerHTML = (data ?? []).map(taskCard).join('')
-    || '<p class="text-white/70">Заданий пока нет.</p>';
+  const [t, c, m] = await Promise.all([
+    supabase.from('tasks')
+      .select('id,title,description,due_date,created_at,author_id,author:profiles(full_name,nickname)')
+      .eq('class_name', current)
+      .order('created_at', { ascending: false }),
+    supabase.from('task_completions').select('task_id,student_id'),
+    supabase.from('profiles').select('id').eq('class_name', current).eq('role', 'student'),
+  ]);
+  if (t.error) { toast('Задания: ' + t.error.message, 'error'); return; }
+  const total = (m.data ?? []).length;
+  const doneBy = {};
+  (c.data ?? []).forEach((r) => { (doneBy[r.task_id] ??= new Set()).add(r.student_id); });
+  $('task-list').innerHTML = (t.data ?? []).map((task) => taskCard(task, doneBy[task.id] ?? new Set(), total)).join('')
+    || '<div class="card empty"><div class="text-4xl">📝</div><p class="mt-3">Заданий пока нет.</p></div>';
 }
 
-function taskCard(t) {
-  const canDelete = t.author_id === state.profile.id || state.profile.role === 'admin';
+function taskCard(t, doneSet, total) {
+  const me = state.profile;
+  const canDelete = t.author_id === me.id || me.role === 'admin';
+  const doneCount = doneSet.size;
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+  const overdue = t.due_date && new Date(t.due_date + 'T23:59:59') < new Date();
+  const due = t.due_date
+    ? `<span class="shrink-0 rounded-full px-3 py-1 text-xs font-semibold ${overdue ? 'bg-rose-900/70 text-rose-100' : 'bg-white/15'}">${overdue ? 'просрочено · ' : 'до '}${formatDate(t.due_date + 'T00:00:00')}</span>`
+    : '';
+  const progress = isStaff() ? `
+    <div class="mt-5">
+      <div class="mb-1.5 flex justify-between text-xs text-white/70"><span>Выполнили</span><span>${doneCount} из ${total} • ${pct}%</span></div>
+      <div class="h-2 overflow-hidden rounded-full bg-black/30"><div class="h-full rounded-full bg-white transition-all duration-500" style="width:${pct}%"></div></div>
+    </div>` : '';
+  const toggle = me.role === 'student' ? `
+    <label class="mt-5 inline-flex cursor-pointer items-center gap-3 rounded-xl bg-black/20 px-4 py-2.5 text-sm font-semibold transition hover:bg-black/30">
+      <input type="checkbox" data-done="${t.id}" ${doneSet.has(me.id) ? 'checked' : ''} class="h-4 w-4 accent-white">
+      ${doneSet.has(me.id) ? 'Выполнено' : 'Отметить выполненным'}
+    </label>` : '';
   return `
     <article class="card p-6">
       <div class="flex items-start justify-between gap-4">
@@ -198,10 +222,12 @@ function taskCard(t) {
           <h3 class="text-lg font-bold">${esc(t.title)}</h3>
           <div class="mt-1 text-xs text-white/60">${esc(displayName(t.author))} • ${formatDate(t.created_at)}</div>
         </div>
-        ${t.due_date ? `<span class="shrink-0 rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">до ${formatDate(t.due_date + 'T00:00:00')}</span>` : ''}
+        ${due}
       </div>
       ${t.description ? `<p class="mt-3 whitespace-pre-line leading-relaxed text-white/80">${esc(t.description)}</p>` : ''}
-      ${canDelete ? `<button data-task-del="${t.id}" class="mt-4 text-sm font-semibold text-rose-200 hover:text-white">Удалить</button>` : ''}
+      ${progress}
+      ${toggle}
+      ${canDelete ? `<button data-task-del="${t.id}" class="mt-4 block text-sm font-semibold text-rose-200 hover:text-white">Удалить</button>` : ''}
     </article>`;
 }
 
@@ -267,4 +293,21 @@ onAuth(async ({ session, profile }) => {
 window.addEventListener('hashchange', () => {
   const h = location.hash.slice(1);
   if (TABS.some(([k]) => k === h) && h !== tab) { tab = h; render(); }
+});
+
+// Ученик отмечает задание выполненным
+$('panel').addEventListener('change', async (e) => {
+  const cb = e.target.closest('[data-done]');
+  if (!cb) return;
+  const id = cb.dataset.done;
+  const res = cb.checked
+    ? await supabase.from('task_completions').insert({ task_id: id, student_id: state.profile.id })
+    : await supabase.from('task_completions').delete().eq('task_id', id).eq('student_id', state.profile.id);
+  if (res.error) {
+    toast('Ошибка: ' + res.error.message, 'error');
+    cb.checked = !cb.checked;
+    return;
+  }
+  toast(cb.checked ? 'Задание отмечено как выполненное' : 'Отметка снята');
+  renderTasks();
 });

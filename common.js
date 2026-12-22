@@ -367,3 +367,17 @@ function scrollToHash() {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 window.addEventListener('hashchange', scrollToHash);
+
+// ---------- подвал (на всех страницах) ----------
+document.body.insertAdjacentHTML('beforeend', `
+  <footer class="mt-16 border-t border-white/10 bg-black/20">
+    <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-6 py-6 text-xs text-white/60 sm:flex-row">
+      <span>© ${new Date().getFullYear()} Школа 49 • Специальная акция</span>
+      <span class="flex gap-5">
+        <a href="index.html" class="hover:text-white">Главная</a>
+        <a href="board.html" class="hover:text-white">Доска</a>
+        <a href="awards.html" class="hover:text-white">Награды</a>
+        <a href="login.html" class="hover:text-white">Вход</a>
+      </span>
+    </div>
+  </footer>`);

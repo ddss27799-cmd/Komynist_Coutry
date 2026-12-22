@@ -78,3 +78,10 @@ body {
   background: linear-gradient(90deg, rgba(255,255,255,.06) 25%, rgba(255,255,255,.14) 37%, rgba(255,255,255,.06) 63%);
   background-size: 400% 100%; animation: shimmer 1.4s infinite; border-radius: 1rem;
 }
+
+::selection { background: #fff; color: #A00000; }
+:focus-visible { outline: 2px solid rgba(255, 255, 255, .85); outline-offset: 2px; border-radius: .5rem; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #4A0000; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .25); border-radius: 999px; border: 2px solid #4A0000; }
+.empty { text-align: center; padding: 3rem 1rem; color: rgba(255, 220, 220, .75); }

@@ -23,7 +23,7 @@ async function load() {
     return;
   }
   items = data ?? [];
-  feed.innerHTML = items.length ? items.map(card).join('') : '<p class="text-white/70">Публикаций пока нет.</p>';
+  renderFeed();
 }
 
 function card(a) {
@@ -100,3 +100,12 @@ form.addEventListener('submit', async (e) => {
 
 onAuth(({ profile }) => { form.hidden = profile?.role !== 'teacher'; });
 load();
+
+function renderFeed() {
+  const q = $('a-search').value.trim().toLowerCase();
+  const list = items.filter((a) => !q || `${a.title} ${a.description}`.toLowerCase().includes(q));
+  feed.innerHTML = list.length
+    ? list.map(card).join('')
+    : `<div class="empty col-span-full">${items.length ? 'Ничего не найдено.' : 'Публикаций пока нет.'}</div>`;
+}
+$('a-search').addEventListener('input', renderFeed);
