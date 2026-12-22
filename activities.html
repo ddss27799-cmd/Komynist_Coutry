@@ -4,32 +4,55 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Активности • Школа 49</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { theme: { extend: { colors: { brand: { DEFAULT: '#990000', dark: '#7A0000' } } } } };</script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Outfit', 'system-ui', 'sans-serif'] }, colors: { brand: { DEFAULT: '#A00000', dark: '#6E0000', deep: '#4A0000' } } } } };</script>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="min-h-screen bg-[#F4F5F7] text-[#18181B]">
-  <header id="navbar" class="sticky top-0 z-40 h-[72px] bg-brand"></header>
+<body class="antialiased">
+  <header id="navbar" class="nav-bar sticky top-0 z-40"><div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5"><a href="index.html" class="text-base font-black tracking-tight">ШКОЛА 49</a><a href="login.html" class="rounded-xl border border-white/70 px-4 py-2 text-sm font-semibold transition hover:bg-white hover:text-[#A00000]">Вход</a></div></header>
 
-  <main class="mx-auto max-w-4xl px-6 py-10">
-    <h1 class="text-3xl font-black">Лента активностей</h1>
+  <main class="mx-auto max-w-6xl px-6 py-10">
+    <div class="fade-up">
+      <h1 class="text-4xl font-black uppercase tracking-tight">Лента активностей</h1>
+      <p class="mt-1 text-white/65">События, инициативы и новости акции</p>
+    </div>
 
-    <form id="publish-form" hidden class="mt-8 space-y-4 rounded-lg bg-white p-6 shadow-sm">
-      <h2 class="text-lg font-bold text-brand">Опубликовать новую активность</h2>
-      <input id="a-title" required placeholder="Заголовок" class="w-full rounded-md border border-zinc-300 px-3 py-2 focus:border-brand focus:outline-none">
-      <textarea id="a-desc" rows="4" placeholder="Подробное описание" class="w-full rounded-md border border-zinc-300 px-3 py-2 focus:border-brand focus:outline-none"></textarea>
-      <input id="a-file" type="file" accept="image/*" class="text-sm">
-      <input id="a-url" type="url" placeholder="Или ссылка на картинку (URL)" class="w-full rounded-md border border-zinc-300 px-3 py-2 focus:border-brand focus:outline-none">
-      <img id="a-preview" hidden alt="" class="max-h-64 rounded-md">
-      <button type="submit" class="rounded-md bg-brand px-6 py-2.5 font-bold text-white hover:bg-brand-dark disabled:opacity-60">Опубликовать</button>
+    <form id="publish-form" hidden class="card fade-up mt-8 grid gap-4 p-6 md:grid-cols-2">
+      <div class="flex items-center justify-between md:col-span-2">
+        <h2 class="text-lg font-bold">Новая активность</h2>
+        <span class="rounded-full bg-white/15 px-3 py-1 text-xs font-semibold">Педагог</span>
+      </div>
+      <div>
+        <label class="label">Заголовок</label>
+        <input id="a-title" required class="field">
+      </div>
+      <div>
+        <label class="label">Ссылка на картинку</label>
+        <input id="a-url" type="url" placeholder="https://…" class="field">
+      </div>
+      <div class="md:col-span-2">
+        <label class="label">Описание</label>
+        <textarea id="a-desc" rows="4" class="field"></textarea>
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <label class="btn btn-ghost cursor-pointer">Загрузить картинку
+          <input id="a-file" type="file" accept="image/*" hidden>
+        </label>
+        <img id="a-preview" hidden alt="" class="h-16 w-24 rounded-lg object-cover ring-1 ring-white/30">
+      </div>
+      <div class="flex items-end justify-end">
+        <button type="submit" class="btn">Опубликовать</button>
+      </div>
     </form>
 
-    <div id="feed" class="mt-8 space-y-6"></div>
+    <div id="feed" class="mt-8 grid gap-6 md:grid-cols-2"></div>
   </main>
 
-  <div id="modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white shadow-xl">
-      <button id="modal-close" class="absolute right-3 top-3 rounded-md bg-white/90 px-3 py-1 text-lg font-bold">✕</button>
+  <div id="modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm">
+    <div class="modal-panel toast-in relative max-h-[90vh] w-full max-w-2xl overflow-y-auto">
+      <button id="modal-close" class="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-black/40 text-lg hover:bg-black/60">×</button>
       <div id="modal-body"></div>
     </div>
   </div>

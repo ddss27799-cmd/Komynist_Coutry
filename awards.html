@@ -4,35 +4,74 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Награды • Школа 49</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { theme: { extend: { colors: { brand: { DEFAULT: '#990000', dark: '#7A0000' } } } } };</script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Outfit', 'system-ui', 'sans-serif'] }, colors: { brand: { DEFAULT: '#A00000', dark: '#6E0000', deep: '#4A0000' } } } } };</script>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="min-h-screen bg-[#F4F5F7] text-[#18181B]">
-  <header id="navbar" class="sticky top-0 z-40 h-[72px] bg-brand"></header>
+<body class="antialiased">
+  <header id="navbar" class="nav-bar sticky top-0 z-40"><div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5"><a href="index.html" class="text-base font-black tracking-tight">ШКОЛА 49</a><a href="login.html" class="rounded-xl border border-white/70 px-4 py-2 text-sm font-semibold transition hover:bg-white hover:text-[#A00000]">Вход</a></div></header>
 
-  <main class="mx-auto max-w-5xl space-y-12 px-6 py-10">
-    <h1 class="text-3xl font-black">Награды</h1>
+  <main class="mx-auto max-w-6xl space-y-12 px-6 py-10">
+    <div class="fade-up">
+      <h1 class="text-4xl font-black uppercase tracking-tight">Награды</h1>
+      <p class="mt-1 text-white/65">Достижения учеников акции и доска почёта</p>
+    </div>
 
-    <section id="give-section" hidden class="rounded-lg bg-white p-6 shadow-sm">
-      <h2 class="text-lg font-bold text-brand">Наградить ученика</h2>
-      <form id="give-form" class="mt-4 grid gap-4 md:grid-cols-2">
-        <select id="give-class" class="rounded-md border border-zinc-300 px-3 py-2 focus:border-brand focus:outline-none"></select>
-        <select id="give-student" class="rounded-md border border-zinc-300 px-3 py-2 focus:border-brand focus:outline-none"></select>
-        <select id="give-award" class="rounded-md border border-zinc-300 px-3 py-2 focus:border-brand focus:outline-none md:col-span-2"></select>
-        <textarea id="give-comment" rows="2" placeholder="За какие заслуги (комментарий)" class="rounded-md border border-zinc-300 px-3 py-2 focus:border-brand focus:outline-none md:col-span-2"></textarea>
-        <button type="submit" class="rounded-md bg-brand py-2.5 font-bold text-white hover:bg-brand-dark md:col-span-2">Выдать награду</button>
+    <section id="give-section" hidden class="card fade-up p-6">
+      <h2 class="text-lg font-bold">Наградить ученика</h2>
+      <form id="give-form" class="mt-5 grid gap-4 md:grid-cols-2">
+        <div>
+          <label class="label">Класс</label>
+          <select id="give-class" class="field"></select>
+        </div>
+        <div>
+          <label class="label">Ученик</label>
+          <select id="give-student" class="field"></select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="label">Награда</label>
+          <select id="give-award" class="field"></select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="label">За какие заслуги</label>
+          <textarea id="give-comment" rows="2" class="field" placeholder="Комментарий"></textarea>
+        </div>
+        <div class="flex justify-end md:col-span-2">
+          <button type="submit" class="btn">Выдать награду</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="catalog-section" hidden class="card fade-up p-6">
+      <h2 class="text-lg font-bold">Новое достижение в каталог</h2>
+      <form id="cat-form" class="mt-5 grid gap-4 md:grid-cols-[120px_1fr_2fr_auto] md:items-end">
+        <div>
+          <label class="label">Иконка</label>
+          <input id="c-icon" value="🏅" maxlength="4" class="field text-center text-xl">
+        </div>
+        <div>
+          <label class="label">Название</label>
+          <input id="c-name" required class="field">
+        </div>
+        <div>
+          <label class="label">Условия</label>
+          <input id="c-desc" class="field">
+        </div>
+        <button type="submit" class="btn">Добавить</button>
       </form>
     </section>
 
     <section>
-      <h2 class="text-2xl font-bold">Каталог наград акции</h2>
-      <div id="catalog" class="mt-4 grid gap-6 md:grid-cols-3"></div>
+      <h2 class="text-3xl font-black uppercase tracking-tight">Каталог наград</h2>
+      <div id="catalog" class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
     </section>
 
     <section>
-      <h2 class="text-2xl font-bold">Доска почёта (История награждений)</h2>
-      <div id="board" class="mt-4 space-y-4"></div>
+      <h2 class="text-3xl font-black uppercase tracking-tight">Доска почёта</h2>
+      <p class="mt-1 text-white/65">История награждений</p>
+      <div id="board" class="mt-6 grid gap-4 md:grid-cols-2"></div>
     </section>
   </main>
 

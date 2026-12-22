@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Администрирование • Школа 49</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Outfit', 'system-ui', 'sans-serif'] }, colors: { brand: { DEFAULT: '#A00000', dark: '#6E0000', deep: '#4A0000' } } } } };</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased">
+  <header id="navbar" class="nav-bar sticky top-0 z-40"><div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5"><a href="index.html" class="text-base font-black tracking-tight">ШКОЛА 49</a><a href="login.html" class="rounded-xl border border-white/70 px-4 py-2 text-sm font-semibold transition hover:bg-white hover:text-[#A00000]">Вход</a></div></header>
+
+  <main class="mx-auto max-w-6xl px-6 py-10">
+    <div class="fade-up">
+      <h1 class="text-4xl font-black uppercase tracking-tight">Администрирование</h1>
+      <p class="mt-1 text-white/65">Аккаунты, классы и роли</p>
+    </div>
+
+    <p id="denied" hidden class="card mt-8 p-6 text-white/80">
+      Раздел доступен только администратору. <a href="login.html" class="font-semibold underline underline-offset-4">Войти</a>
+    </p>
+
+    <div id="admin-area" hidden class="mt-8 space-y-8">
+      <section class="grid gap-6 lg:grid-cols-2">
+        <form id="create-form" class="card space-y-4 p-6">
+          <h2 class="text-lg font-bold">Создать аккаунт</h2>
+          <p class="text-sm text-white/65">Педагога и администратора можно создать только здесь. Регистрация с сайта всегда даёт роль «Ученик».</p>
+          <div>
+            <label class="label">ФИО</label>
+            <input id="n-name" required class="field">
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="label">Логин (латиница)</label>
+              <input id="n-login" required class="field">
+            </div>
+            <div>
+              <label class="label">Пароль</label>
+              <input id="n-password" type="password" minlength="6" required class="field">
+            </div>
+          </div>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label class="label">Роль</label>
+              <select id="n-role" class="field">
+                <option value="student">Ученик</option>
+                <option value="teacher">Педагог</option>
+                <option value="admin">Администратор</option>
+              </select>
+            </div>
+            <div>
+              <label class="label">Класс</label>
+              <input id="n-class" list="class-list" placeholder="Можно свой" class="field">
+            </div>
+          </div>
+          <datalist id="class-list"></datalist>
+          <button class="btn">Создать аккаунт</button>
+        </form>
+
+        <div class="card space-y-4 p-6">
+          <h2 class="text-lg font-bold">Классы</h2>
+          <form id="class-form" class="flex flex-col gap-3 sm:flex-row">
+            <input id="c-name" required placeholder="Например, 10Б" class="field flex-1">
+            <select id="c-teacher" class="field sm:w-56"></select>
+            <button class="btn">Добавить</button>
+          </form>
+          <div id="classes" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <section class="card p-6">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <h2 class="text-lg font-bold">Пользователи</h2>
+          <input id="user-search" placeholder="Поиск по имени, нику или классу" class="field sm:w-80">
+        </div>
+        <div class="mt-5 overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="text-xs uppercase tracking-wide text-white/60">
+              <tr><th class="px-4 py-2">Пользователь</th><th class="px-4 py-2">Роль</th><th class="px-4 py-2">Класс</th></tr>
+            </thead>
+            <tbody id="users"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

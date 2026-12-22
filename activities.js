@@ -1,4 +1,4 @@
-import { supabase, state, onAuth, escapeHtml, formatDate, toast, spinner } from './common.js';
+import { supabase, state, onAuth, escapeHtml, formatDate, toast, skeleton } from './common.js';
 
 const $ = (id) => document.getElementById(id);
 const feed = $('feed');
@@ -9,47 +9,47 @@ const urlInput = $('a-url');
 const preview = $('a-preview');
 let items = [];
 
+const authorOf = (a) => a.author?.nickname || a.author?.full_name || 'Педагог';
+
 async function load() {
-  feed.innerHTML = spinner();
+  feed.innerHTML = skeleton(4);
   const { data, error } = await supabase
     .from('activities')
-    .select('id,title,description,image_url,created_at,author:profiles(full_name)')
+    .select('id,title,description,image_url,created_at,author:profiles(full_name,nickname)')
     .order('created_at', { ascending: false });
   if (error) {
     feed.innerHTML = '';
-    toast('Ошибка загрузки: ' + error.message);
+    toast('Ошибка загрузки: ' + error.message, 'error');
     return;
   }
   items = data ?? [];
-  feed.innerHTML = items.length
-    ? items.map(card).join('')
-    : '<p class="text-[#52525B]">Публикаций пока нет.</p>';
+  feed.innerHTML = items.length ? items.map(card).join('') : '<p class="text-white/70">Публикаций пока нет.</p>';
 }
 
 function card(a) {
   return `
-    <article data-id="${a.id}" class="cursor-pointer overflow-hidden rounded-lg bg-white shadow-sm transition hover:shadow-md">
-      ${a.image_url ? `<img src="${escapeHtml(a.image_url)}" alt="${escapeHtml(a.title)}" class="max-h-96 w-full object-cover">` : ''}
+    <article data-id="${a.id}" class="card card-hover group cursor-pointer overflow-hidden">
+      <div class="overflow-hidden bg-black/25">
+        ${a.image_url ? `<img src="${escapeHtml(a.image_url)}" alt="${escapeHtml(a.title)}" class="h-52 w-full object-cover transition duration-500 group-hover:scale-105">` : ''}
+      </div>
       <div class="p-6">
-        <div class="text-xs text-[#52525B]">${formatDate(a.created_at)} • ${escapeHtml(a.author?.full_name ?? 'Педагог')}</div>
-        <h3 class="mt-2 text-xl font-bold">${escapeHtml(a.title)}</h3>
-        <p class="mt-2 line-clamp-3 whitespace-pre-line text-[#18181B]/85">${escapeHtml(a.description)}</p>
+        <div class="text-xs font-medium text-white/60">${formatDate(a.created_at)} • ${escapeHtml(authorOf(a))}</div>
+        <h3 class="mt-2 text-xl font-bold leading-snug">${escapeHtml(a.title)}</h3>
+        <p class="mt-2 line-clamp-3 whitespace-pre-line text-white/75">${escapeHtml(a.description)}</p>
       </div>
     </article>`;
 }
 
-// Открытие публикации в модальном окне
 feed.addEventListener('click', (e) => {
   const el = e.target.closest('[data-id]');
-  if (!el) return;
-  const a = items.find((x) => x.id === el.dataset.id);
+  const a = items.find((x) => x.id === el?.dataset.id);
   if (!a) return;
   $('modal-body').innerHTML = `
     ${a.image_url ? `<img src="${escapeHtml(a.image_url)}" alt="" class="max-h-96 w-full object-cover">` : ''}
-    <div class="p-6">
-      <div class="text-xs text-[#52525B]">${formatDate(a.created_at)} • ${escapeHtml(a.author?.full_name ?? 'Педагог')}</div>
+    <div class="p-7">
+      <div class="text-xs font-medium text-white/60">${formatDate(a.created_at)} • ${escapeHtml(authorOf(a))}</div>
       <h2 class="mt-2 text-2xl font-black">${escapeHtml(a.title)}</h2>
-      <p class="mt-4 whitespace-pre-line">${escapeHtml(a.description)}</p>
+      <p class="mt-4 whitespace-pre-line leading-relaxed text-white/85">${escapeHtml(a.description)}</p>
     </div>`;
   modal.hidden = false;
 });
@@ -57,7 +57,6 @@ const closeModal = () => { modal.hidden = true; };
 $('modal-close').addEventListener('click', closeModal);
 modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
 
-// Предпросмотр картинки: файл или ссылка
 const showPreview = (src) => { preview.src = src; preview.hidden = !src; };
 fileInput.addEventListener('change', () => {
   const f = fileInput.files[0];
@@ -65,18 +64,17 @@ fileInput.addEventListener('change', () => {
 });
 urlInput.addEventListener('input', () => showPreview(urlInput.value.trim()));
 
-// Публикация: только для педагога
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const btn = form.querySelector('button');
+  const btn = form.querySelector('button[type=submit]');
   btn.disabled = true;
-  btn.textContent = 'Загрузка...';
+  btn.textContent = 'Публикуем…';
   try {
     let image_url = urlInput.value.trim() || null;
     const file = fileInput.files[0];
     if (file) {
       const ext = file.name.split('.').pop().toLowerCase();
-      const path = `${crypto.randomUUID()}.${ext}`; // без кириллицы в имени файла
+      const path = `${crypto.randomUUID()}.${ext}`;
       const { error: upErr } = await supabase.storage.from('activities').upload(path, file);
       if (upErr) throw upErr;
       image_url = supabase.storage.from('activities').getPublicUrl(path).data.publicUrl;
@@ -93,15 +91,12 @@ form.addEventListener('submit', async (e) => {
     toast('Активность опубликована');
     await load();
   } catch (err) {
-    toast('Ошибка публикации: ' + err.message);
+    toast('Ошибка публикации: ' + err.message, 'error');
   } finally {
     btn.disabled = false;
     btn.textContent = 'Опубликовать';
   }
 });
 
-onAuth(({ profile }) => {
-  form.hidden = profile?.role !== 'teacher';
-});
-
+onAuth(({ profile }) => { form.hidden = profile?.role !== 'teacher'; });
 load();

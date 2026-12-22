@@ -4,22 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Класс • Школа 49</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { theme: { extend: { colors: { brand: { DEFAULT: '#990000', dark: '#7A0000' } } } } };</script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Outfit', 'system-ui', 'sans-serif'] }, colors: { brand: { DEFAULT: '#A00000', dark: '#6E0000', deep: '#4A0000' } } } } };</script>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="min-h-screen bg-[#F4F5F7] text-[#18181B]">
-  <header id="navbar" class="sticky top-0 z-40 h-[72px] bg-brand"></header>
+<body class="antialiased">
+  <header id="navbar" class="nav-bar sticky top-0 z-40"><div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5"><a href="index.html" class="text-base font-black tracking-tight">ШКОЛА 49</a><a href="login.html" class="rounded-xl border border-white/70 px-4 py-2 text-sm font-semibold transition hover:bg-white hover:text-[#A00000]">Вход</a></div></header>
 
-  <main class="mx-auto max-w-5xl px-6 py-10">
-    <h1 class="text-3xl font-black">Класс</h1>
+  <main class="mx-auto max-w-6xl px-6 py-10">
+    <div class="fade-up">
+      <h1 class="text-4xl font-black uppercase tracking-tight">Класс</h1>
+      <p class="mt-1 text-white/65">Участники, чат и задания класса</p>
+    </div>
 
-    <p id="notice" hidden class="mt-6 rounded-md bg-white p-6 text-[#52525B] shadow-sm">
-      Список участников доступен только после входа. <a href="login.html" class="font-semibold text-brand">Войти</a>
+    <p id="notice" hidden class="card mt-8 p-6 text-white/80">
+      Раздел доступен после входа. <a href="login.html" class="font-semibold underline underline-offset-4">Войти</a>
     </p>
 
-    <div id="tabs" class="mt-8 flex flex-wrap gap-2"></div>
-    <div id="table" class="mt-6 overflow-x-auto rounded-lg bg-white shadow-sm"></div>
+    <div class="mt-8 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div id="picker" class="flex flex-wrap gap-2"></div>
+      <div id="tabs" class="flex gap-1 rounded-xl bg-black/25 p-1"></div>
+    </div>
+
+    <div id="panel" class="mt-6"></div>
   </main>
 
   <script type="module" src="class.js"></script>

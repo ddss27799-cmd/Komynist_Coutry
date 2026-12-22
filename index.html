@@ -4,49 +4,57 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Школа 49: Специальная акция</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>tailwind.config = { theme: { extend: { colors: { brand: { DEFAULT: '#990000', dark: '#7A0000' } } } } };</script>
+  <script>tailwind.config = { theme: { extend: { fontFamily: { sans: ['Outfit', 'system-ui', 'sans-serif'] }, colors: { brand: { DEFAULT: '#A00000', dark: '#6E0000', deep: '#4A0000' } } } } };</script>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="min-h-screen bg-[#F4F5F7] text-[#18181B]">
-  <header id="navbar" class="sticky top-0 z-40 h-[72px] bg-brand"></header>
+<body class="antialiased">
+  <header id="navbar" class="nav-bar sticky top-0 z-40"><div class="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-5"><a href="index.html" class="text-base font-black tracking-tight">ШКОЛА 49</a><a href="login.html" class="rounded-xl border border-white/70 px-4 py-2 text-sm font-semibold transition hover:bg-white hover:text-[#A00000]">Вход</a></div></header>
 
   <main>
-    <section class="relative overflow-hidden bg-brand text-white">
-      <div class="pointer-events-none absolute inset-0 flex select-none items-center justify-center text-[20rem] leading-none text-white/10">★</div>
-      <div class="relative mx-auto max-w-4xl px-6 py-24 text-center">
-        <h1 class="text-4xl font-black tracking-tight md:text-6xl">ШКОЛА 49: СПЕЦИАЛЬНАЯ АКЦИЯ</h1>
-        <p class="mx-auto mt-6 max-w-2xl text-lg text-white/90">
-          Объединяем учеников и педагогов ради общих целей школы: инициативы, взаимопомощи и уважения к своей истории.
-        </p>
+    <section class="relative overflow-hidden">
+      <div class="watermark">
+        <svg viewBox="0 0 24 24" class="h-[30rem] w-[30rem] fill-white/[.06]"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7L12 17.8 5.8 21.2l1.6-7L2 9.5l7.1-.6z"/></svg>
+      </div>
+      <div class="fade-up relative mx-auto max-w-4xl px-6 py-28 text-center">
+        <p class="text-xs font-medium tracking-[0.35em] text-white/70">ШКОЛА 49</p>
+        <h1 class="mt-5 text-5xl font-black uppercase tracking-tight md:text-7xl">Специальная акция</h1>
+        <p class="mx-auto mt-6 max-w-xl text-white/80">Инициативы, взаимопомощь и уважение к истории школы — делаем вместе.</p>
         <div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
-          <a href="activities.html" class="rounded-md bg-white px-8 py-3 font-black text-brand hover:bg-zinc-100">ПЕРЕЙТИ К АКТИВНОСТЯМ</a>
-          <a href="awards.html" class="rounded-md border-2 border-white px-8 py-3 font-bold text-white hover:bg-white/10">МОИ НАГРАДЫ</a>
+          <a href="activities.html" class="btn px-7 py-3 uppercase tracking-wide">Перейти к активностям</a>
+          <a href="awards.html" class="btn btn-ghost px-7 py-3 uppercase tracking-wide">Мои награды</a>
         </div>
       </div>
     </section>
 
-    <section class="mx-auto max-w-6xl px-6 py-12">
-      <div class="grid gap-6 md:grid-cols-3">
-        <div class="rounded-lg bg-white p-6 shadow-sm">
-          <div id="stat-activities" class="text-4xl font-black text-brand">0</div>
-          <div class="mt-2 text-sm text-[#52525B]">Всего активностей</div>
+    <section class="relative mx-auto -mt-10 max-w-6xl px-6">
+      <div class="grid gap-5 md:grid-cols-3">
+        <div class="card p-6">
+          <div class="text-xs font-semibold uppercase tracking-widest text-white/60">Активности</div>
+          <div id="stat-activities" class="mt-2 text-5xl font-black">0</div>
         </div>
-        <div class="rounded-lg bg-white p-6 shadow-sm">
-          <div id="stat-participants" class="text-4xl font-black text-brand">0</div>
-          <div class="mt-2 text-sm text-[#52525B]">Участников акции</div>
+        <div class="card p-6">
+          <div class="text-xs font-semibold uppercase tracking-widest text-white/60">Участники акции</div>
+          <div id="stat-participants" class="mt-2 text-5xl font-black">0</div>
         </div>
-        <div class="rounded-lg bg-white p-6 shadow-sm">
-          <div id="stat-awards" class="text-4xl font-black text-brand">0</div>
-          <div class="mt-2 text-sm text-[#52525B]">Выдано наград</div>
+        <div class="card p-6">
+          <div class="text-xs font-semibold uppercase tracking-widest text-white/60">Выдано наград</div>
+          <div id="stat-awards" class="mt-2 text-5xl font-black">0</div>
         </div>
       </div>
+    </section>
 
-      <div class="mt-14 flex items-center justify-between">
-        <h2 class="text-2xl font-bold">Последние активности</h2>
-        <a href="activities.html" class="font-semibold text-brand hover:text-brand-dark">Смотреть все →</a>
+    <section class="mx-auto max-w-6xl px-6 py-14">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h2 class="text-3xl font-black uppercase tracking-tight">Последние активности</h2>
+          <p class="mt-1 text-white/65">События и новости акции</p>
+        </div>
+        <a href="activities.html" class="font-semibold text-white underline underline-offset-8 hover:text-white/80">Смотреть все →</a>
       </div>
-      <div id="latest" class="mt-6 grid gap-6 md:grid-cols-3"></div>
+      <div id="latest" class="mt-8 grid gap-6 md:grid-cols-3"></div>
     </section>
   </main>
 
