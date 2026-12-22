@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Вход • Школа 49</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { brand: { DEFAULT: '#990000', dark: '#7A0000' } } } } };</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen bg-[#F4F5F7] text-[#18181B]">
+  <header id="navbar" class="sticky top-0 z-40 h-[72px] bg-brand"></header>
+
+  <main class="mx-auto max-w-md px-6 py-12">
+    <div class="overflow-hidden rounded-lg bg-white shadow-md">
+      <div class="grid grid-cols-2">
+        <button data-mode="login" class="py-3 font-bold">Вход</button>
+        <button data-mode="register" class="py-3 font-bold">Регистрация</button>
+      </div>
+
+      <form id="auth-form" class="space-y-4 p-6">
+        <div id="register-fields" hidden class="space-y-4">
+          <input id="f-name" placeholder="ФИО" class="w-full rounded-md border border-zinc-300 px-3 py-2 focus:border-brand focus:outline-none">
+          <select id="f-class" class="w-full rounded-md border border-zinc-300 px-3 py-2 focus:border-brand focus:outline-none"></select>
+          <select id="f-role" class="w-full rounded-md border border-zinc-300 px-3 py-2 focus:border-brand focus:outline-none">
+            <option value="student">Ученик</option>
+            <option value="teacher">Педагог</option>
+            <option value="admin">Администратор</option>
+          </select>
+        </div>
+        <input id="f-login" placeholder="Логин (латиница, например ivanov)" autocomplete="username" required
+          class="w-full rounded-md border border-zinc-300 px-3 py-2 focus:border-brand focus:outline-none">
+        <input id="f-password" type="password" placeholder="Пароль (не менее 6 символов)" minlength="6" required
+          autocomplete="current-password"
+          class="w-full rounded-md border border-zinc-300 px-3 py-2 focus:border-brand focus:outline-none">
+        <p id="error" class="text-sm text-brand"></p>
+        <button id="submit" type="submit" class="w-full rounded-md bg-brand py-2.5 font-bold text-white hover:bg-brand-dark disabled:opacity-60">Войти</button>
+      </form>
+
+      <div class="border-t bg-zinc-50 p-5 text-xs text-[#52525B]">
+        <b class="text-[#18181B]">Быстрый демо-вход.</b> Зарегистрируйте тестовые аккаунты с логинами, например
+        teacher1, admin1, student1, и переключайтесь между ними, чтобы проверить права доступа.
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="login.js"></script>
+</body>
+</html>

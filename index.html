@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Школа 49: Специальная акция</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { brand: { DEFAULT: '#990000', dark: '#7A0000' } } } } };</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen bg-[#F4F5F7] text-[#18181B]">
+  <header id="navbar" class="sticky top-0 z-40 h-[72px] bg-brand"></header>
+
+  <main>
+    <section class="relative overflow-hidden bg-brand text-white">
+      <div class="pointer-events-none absolute inset-0 flex select-none items-center justify-center text-[20rem] leading-none text-white/10">★</div>
+      <div class="relative mx-auto max-w-4xl px-6 py-24 text-center">
+        <h1 class="text-4xl font-black tracking-tight md:text-6xl">ШКОЛА 49: СПЕЦИАЛЬНАЯ АКЦИЯ</h1>
+        <p class="mx-auto mt-6 max-w-2xl text-lg text-white/90">
+          Объединяем учеников и педагогов ради общих целей школы: инициативы, взаимопомощи и уважения к своей истории.
+        </p>
+        <div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row">
+          <a href="activities.html" class="rounded-md bg-white px-8 py-3 font-black text-brand hover:bg-zinc-100">ПЕРЕЙТИ К АКТИВНОСТЯМ</a>
+          <a href="awards.html" class="rounded-md border-2 border-white px-8 py-3 font-bold text-white hover:bg-white/10">МОИ НАГРАДЫ</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto max-w-6xl px-6 py-12">
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="rounded-lg bg-white p-6 shadow-sm">
+          <div id="stat-activities" class="text-4xl font-black text-brand">0</div>
+          <div class="mt-2 text-sm text-[#52525B]">Всего активностей</div>
+        </div>
+        <div class="rounded-lg bg-white p-6 shadow-sm">
+          <div id="stat-participants" class="text-4xl font-black text-brand">0</div>
+          <div class="mt-2 text-sm text-[#52525B]">Участников акции</div>
+        </div>
+        <div class="rounded-lg bg-white p-6 shadow-sm">
+          <div id="stat-awards" class="text-4xl font-black text-brand">0</div>
+          <div class="mt-2 text-sm text-[#52525B]">Выдано наград</div>
+        </div>
+      </div>
+
+      <div class="mt-14 flex items-center justify-between">
+        <h2 class="text-2xl font-bold">Последние активности</h2>
+        <a href="activities.html" class="font-semibold text-brand hover:text-brand-dark">Смотреть все →</a>
+      </div>
+      <div id="latest" class="mt-6 grid gap-6 md:grid-cols-3"></div>
+    </section>
+  </main>
+
+  <script type="module" src="home.js"></script>
+</body>
+</html>

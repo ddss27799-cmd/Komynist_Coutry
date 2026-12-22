@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Активности • Школа 49</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { brand: { DEFAULT: '#990000', dark: '#7A0000' } } } } };</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen bg-[#F4F5F7] text-[#18181B]">
+  <header id="navbar" class="sticky top-0 z-40 h-[72px] bg-brand"></header>
+
+  <main class="mx-auto max-w-4xl px-6 py-10">
+    <h1 class="text-3xl font-black">Лента активностей</h1>
+
+    <form id="publish-form" hidden class="mt-8 space-y-4 rounded-lg bg-white p-6 shadow-sm">
+      <h2 class="text-lg font-bold text-brand">Опубликовать новую активность</h2>
+      <input id="a-title" required placeholder="Заголовок" class="w-full rounded-md border border-zinc-300 px-3 py-2 focus:border-brand focus:outline-none">
+      <textarea id="a-desc" rows="4" placeholder="Подробное описание" class="w-full rounded-md border border-zinc-300 px-3 py-2 focus:border-brand focus:outline-none"></textarea>
+      <input id="a-file" type="file" accept="image/*" class="text-sm">
+      <input id="a-url" type="url" placeholder="Или ссылка на картинку (URL)" class="w-full rounded-md border border-zinc-300 px-3 py-2 focus:border-brand focus:outline-none">
+      <img id="a-preview" hidden alt="" class="max-h-64 rounded-md">
+      <button type="submit" class="rounded-md bg-brand px-6 py-2.5 font-bold text-white hover:bg-brand-dark disabled:opacity-60">Опубликовать</button>
+    </form>
+
+    <div id="feed" class="mt-8 space-y-6"></div>
+  </main>
+
+  <div id="modal" hidden class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+    <div class="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg bg-white shadow-xl">
+      <button id="modal-close" class="absolute right-3 top-3 rounded-md bg-white/90 px-3 py-1 text-lg font-bold">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="activities.js"></script>
+</body>
+</html>

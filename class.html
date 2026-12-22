@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Класс • Школа 49</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { brand: { DEFAULT: '#990000', dark: '#7A0000' } } } } };</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen bg-[#F4F5F7] text-[#18181B]">
+  <header id="navbar" class="sticky top-0 z-40 h-[72px] bg-brand"></header>
+
+  <main class="mx-auto max-w-5xl px-6 py-10">
+    <h1 class="text-3xl font-black">Класс</h1>
+
+    <p id="notice" hidden class="mt-6 rounded-md bg-white p-6 text-[#52525B] shadow-sm">
+      Список участников доступен только после входа. <a href="login.html" class="font-semibold text-brand">Войти</a>
+    </p>
+
+    <div id="tabs" class="mt-8 flex flex-wrap gap-2"></div>
+    <div id="table" class="mt-6 overflow-x-auto rounded-lg bg-white shadow-sm"></div>
+  </main>
+
+  <script type="module" src="class.js"></script>
+</body>
+</html>
